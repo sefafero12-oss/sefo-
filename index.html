@@ -7,314 +7,305 @@
 <title>WIROL | Beat Store</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-body{
-    background:#050505;
-    color:white;
-    font-family:Arial,sans-serif;
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 /* ANA EKRAN */
 
-.hero{
-    height:65vh;
-    min-height:420px;
-    position:relative;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.hero {
+    height: 65vh;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.background{
-    position:absolute;
-    inset:-15%;
-    background-image:url("./5c90558237c977b9b72c1484b97194cb.jpg");
-    background-size:cover;
-    background-position:center;
-    animation:photoMove 5s ease-in-out infinite alternate;
+.background {
+    position: absolute;
+    inset: -15%;
+    background-image: url("./5c90558237c977b9b72c1484b97194cb.jpg");
+    background-size: cover;
+    background-position: center;
+    animation: photoMove 5s ease-in-out infinite alternate;
 }
 
-.background::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.45);
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
 }
 
-@keyframes photoMove{
-    from{transform:scale(1) translateX(-3%)}
-    to{transform:scale(1.25) translateX(3%)}
+@keyframes photoMove {
+    from { transform: scale(1) translateX(-3%); }
+    to { transform: scale(1.25) translateX(3%); }
 }
 
-/* LOGO */
+/* WIROL */
 
-.logo{
-    position:relative;
-    z-index:2;
-    font-size:clamp(55px,13vw,120px);
-    font-weight:900;
-    letter-spacing:15px;
-    text-shadow:0 0 25px black;
-    white-space:nowrap;
+.logo {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(55px, 13vw, 120px);
+    font-weight: 900;
+    letter-spacing: 15px;
+    text-shadow: 0 0 25px black;
+    white-space: nowrap;
 }
 
 /* İSİM */
 
-.name{
-    position:absolute;
-    bottom:25px;
-    left:25px;
-    z-index:3;
-    font-family:Georgia,serif;
-    font-size:17px;
-    font-style:italic;
-    letter-spacing:3px;
-    color:white;
-    text-shadow:0 0 12px black;
+.name {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 3;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: white;
+    text-shadow: 0 0 12px black;
 }
 
 /* BEAT ALANI */
 
-.beats{
-    max-width:900px;
-    margin:auto;
-    padding:60px 20px;
+.beats {
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 20px;
 }
 
-.heading{
-    text-align:center;
-    font-size:34px;
-    letter-spacing:8px;
-    margin-bottom:40px;
+.heading {
+    text-align: center;
+    font-size: 34px;
+    letter-spacing: 8px;
+    margin-bottom: 40px;
 }
 
-.beat{
-    background:#111;
-    border:1px solid #292929;
-    border-radius:12px;
-    padding:22px;
-    margin-bottom:18px;
-    transition:.3s;
+.beat {
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: .3s;
 }
 
-.beat:hover{
-    border-color:#777;
+.beat:hover {
+    border-color: #777;
 }
 
-.beat-code{
-    font-size:13px;
-    color:#888;
-    letter-spacing:3px;
-    margin-bottom:15px;
+.beat-code {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
 }
 
-.player{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.play{
-    background:white;
-    color:black;
-    border:none;
-    border-radius:6px;
-    padding:12px 17px;
-    font-weight:bold;
-    cursor:pointer;
-    white-space:nowrap;
+.play {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
-.progress{
-    flex:1;
-    min-width:0;
-    height:6px;
-    background:#444;
-    border-radius:10px;
-    cursor:pointer;
-    overflow:hidden;
+.progress {
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    background: #444;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
 }
 
-.bar{
-    width:0%;
-    height:100%;
-    background:white;
+.bar {
+    width: 0%;
+    height: 100%;
+    background: white;
 }
 
-.time{
-    color:#aaa;
-    font-size:12px;
-    white-space:nowrap;
-    font-variant-numeric:tabular-nums;
+.time {
+    color: #aaa;
+    font-size: 12px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.price{
-    color:#bbb;
-    font-size:14px;
-    margin-top:18px;
+.price {
+    color: #bbb;
+    font-size: 14px;
+    margin-top: 18px;
 }
 
-.buy{
-    width:100%;
-    margin-top:18px;
-    background:white;
-    color:black;
-    border:none;
-    padding:14px;
-    border-radius:6px;
-    font-weight:bold;
-    cursor:pointer;
-    letter-spacing:2px;
+.buy {
+    width: 100%;
+    margin-top: 18px;
+    background: white;
+    color: black;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
 }
 
-button:hover{
-    opacity:.75;
+button:hover {
+    opacity: .75;
 }
 
 /* ÖDEME PENCERESİ */
 
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:10;
-    background:rgba(0,0,0,.85);
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    overflow-y:auto;
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0,0,0,.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
 }
 
-.modal-content{
-    background:#151515;
-    border:1px solid #444;
-    border-radius:15px;
-    padding:30px 22px;
-    width:100%;
-    max-width:420px;
-    text-align:center;
-    margin:auto;
+.modal-content {
+    background: #151515;
+    border: 1px solid #444;
+    border-radius: 15px;
+    padding: 30px 22px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    margin: auto;
 }
 
-.modal-content h2{
-    letter-spacing:4px;
-    margin-bottom:25px;
+.modal-content h2 {
+    letter-spacing: 4px;
+    margin-bottom: 25px;
 }
 
-.modal-content p{
-    color:#aaa;
-    margin-bottom:12px;
-    line-height:1.7;
+.modal-content p {
+    color: #aaa;
+    margin-bottom: 12px;
+    line-height: 1.7;
 }
 
-.selected-code{
-    color:white;
-    font-size:22px;
-    font-weight:bold;
-    margin-bottom:20px;
+.selected-code {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
-.iban{
-    background:#252525;
-    padding:16px 10px;
-    border-radius:8px;
-    font-size:17px;
-    font-weight:bold;
-    word-break:break-all;
-    margin-bottom:18px;
+.iban {
+    background: #252525;
+    padding: 16px 10px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    word-break: break-all;
+    margin-bottom: 18px;
 }
 
-.copy{
-    width:100%;
-    background:white;
-    color:black;
-    padding:14px;
-    border:none;
-    border-radius:6px;
-    font-weight:bold;
-    cursor:pointer;
+.copy {
+    width: 100%;
+    background: white;
+    color: black;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.paid{
-    width:100%;
-    margin-top:12px;
-    background:#d8ffd8;
-    color:#071b0c;
-    padding:14px;
-    border:none;
-    border-radius:6px;
-    font-weight:bold;
-    cursor:pointer;
+.confirm-message {
+    display: block;
+    margin-top: 18px;
+    padding: 16px;
+    background: #252525;
+    border-radius: 8px;
+    text-align: left;
+    line-height: 1.8;
 }
 
-.confirm-message{
-    display:none;
-    margin-top:18px;
-    padding:16px;
-    background:#252525;
-    border-radius:8px;
-    text-align:left;
-    line-height:1.8;
+.confirm-message strong {
+    color: white;
 }
 
-.confirm-message strong{
-    color:white;
+.close {
+    background: transparent;
+    color: white;
+    border: 1px solid #555;
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
-.close{
-    background:transparent;
-    color:white;
-    border:1px solid #555;
-    padding:12px;
-    width:100%;
-    margin-top:10px;
-    border-radius:6px;
-    cursor:pointer;
-}
-
-footer{
-    text-align:center;
-    padding:30px;
-    color:#666;
-    font-size:12px;
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 12px;
 }
 
 /* MOBİL */
 
-@media(max-width:600px){
-
-    .logo{
-        font-size:48px;
-        letter-spacing:10px;
+@media(max-width:600px) {
+    .logo {
+        font-size: 48px;
+        letter-spacing: 10px;
     }
 
-    .name{
-        font-size:13px;
-        left:18px;
-        bottom:18px;
+    .name {
+        font-size: 13px;
+        left: 18px;
+        bottom: 18px;
     }
 
-    .beats{
-        padding:40px 13px;
+    .beats {
+        padding: 40px 13px;
     }
 
-    .player{
-        gap:7px;
+    .player {
+        gap: 7px;
     }
 
-    .play{
-        padding:11px 10px;
-        font-size:11px;
+    .play {
+        padding: 11px 10px;
+        font-size: 11px;
     }
 
-    .time{
-        font-size:10px;
+    .time {
+        font-size: 10px;
     }
 
-    .beat{
-        padding:16px;
+    .beat {
+        padding: 16px;
     }
 }
 </style>
@@ -333,11 +324,8 @@ footer{
 <!-- BEATLER -->
 
 <main class="beats">
-
     <h2 class="heading">BEATS</h2>
-
     <div id="beatList"></div>
-
 </main>
 
 <footer>
@@ -373,21 +361,19 @@ footer{
             IBAN'I KOPYALA
         </button>
 
-        <button class="paid" onclick="showConfirmation()">
-            ÖDEME YAPTIM
-        </button>
+        <!-- SÜREKLİ GÖRÜNEN ÖDEME AÇIKLAMASI -->
 
-        <div class="confirm-message" id="confirmMessage">
+        <div class="confirm-message">
 
             <strong>ÖDEME AÇIKLAMASI</strong>
 
             <p>
-                Dekontunuzun açıklama kısmına mutlaka
+                Ödeme yaparken dekontunuzun açıklama kısmına
                 telefon numaranızı veya e-posta adresinizi yazın.
             </p>
 
             <p>
-                Ayrıca satın aldığınız beatin kodunu da belirtin:
+                Ayrıca satın aldığınız beat kodunu mutlaka belirtin:
             </p>
 
             <h3 id="messageBeatCode" style="text-align:center;margin:12px 0">
@@ -400,8 +386,8 @@ footer{
 
             <p>
                 Ödemeniz kontrol edilip onaylandıktan sonra
-                satın aldığınız beat <strong>1 saat içinde
-                hesabınıza gönderilecektir.</strong>
+                satın aldığınız beat
+                <strong>1 saat içinde hesabınıza gönderilecektir.</strong>
             </p>
 
         </div>
@@ -411,7 +397,6 @@ footer{
         </button>
 
     </div>
-
 </div>
 
 <script>
@@ -420,56 +405,53 @@ footer{
 
 const beats = [
     {
-        code:"W1",
-        file:"Arabic_Type_Beat_-_Turkish_Oriental_Dancehall_Balkan_Instrumental_2026.wav"
+        code: "W1",
+        file: "Arabic_Type_Beat_-_Turkish_Oriental_Dancehall_Balkan_Instrumental_2026.wav"
     },
     {
-        code:"W2",
-        file:"FREE_TURKISH_OUD_TYPE_BEAT_HABERC.wav"
+        code: "W2",
+        file: "FREE_TURKISH_OUD_TYPE_BEAT_HABERC.wav"
     },
     {
-        code:"W3",
-        file:"ARET_MAFA_MZ_DEEP_HOUSE_BEAT_YAYLI_MELODK.wav"
+        code: "W3",
+        file: "ARET_MAFA_MZ_DEEP_HOUSE_BEAT_YAYLI_MELODK.wav"
     },
     {
-        code:"W4",
-        file:"RSE_Trap_Type_Beat_Freestyle_Beat_Type_Beat_Hard_Type_Beat_Rap_Type_Beat_2026.wav"
+        code: "W4",
+        file: "RSE_Trap_Type_Beat_Freestyle_Beat_Type_Beat_Hard_Type_Beat_Rap_Type_Beat_2026.wav"
     }
 ];
 
-const list=document.getElementById("beatList");
+const list = document.getElementById("beatList");
 
-let currentAudio=null;
-let currentButton=null;
+let currentAudio = null;
+let currentButton = null;
 
-/* SÜRE */
+/* SÜRE HESAPLAMA */
 
-function formatTime(seconds){
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
 
-    if(!Number.isFinite(seconds)) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
 
-    const minutes=Math.floor(seconds/60);
-    const secs=Math.floor(seconds%60);
-
-    return minutes+":"+String(secs).padStart(2,"0");
+    return minutes + ":" + String(secs).padStart(2, "0");
 }
 
-/* OYNATICILAR */
+/* OYNATICILARI OLUŞTUR */
 
-beats.forEach((item)=>{
+beats.forEach((item) => {
 
-    const audio=new Audio(item.file);
-    audio.preload="metadata";
+    const audio = new Audio(item.file);
+    audio.preload = "metadata";
 
-    const beat=document.createElement("div");
-    beat.className="beat";
+    const beat = document.createElement("div");
+    beat.className = "beat";
 
-    beat.innerHTML=`
-
+    beat.innerHTML = `
         <div class="beat-code">${item.code}</div>
 
         <div class="player">
-
             <button class="play">BAŞLAT</button>
 
             <span class="time current">0:00</span>
@@ -479,74 +461,76 @@ beats.forEach((item)=>{
             </div>
 
             <span class="time duration">0:00</span>
-
         </div>
 
         <div class="price">1.000 TL</div>
 
         <button class="buy">SATIN AL</button>
-
     `;
 
     list.appendChild(beat);
 
-    const play=beat.querySelector(".play");
-    const progress=beat.querySelector(".progress");
-    const bar=beat.querySelector(".bar");
-    const current=beat.querySelector(".current");
-    const duration=beat.querySelector(".duration");
+    const play = beat.querySelector(".play");
+    const progress = beat.querySelector(".progress");
+    const bar = beat.querySelector(".bar");
+    const current = beat.querySelector(".current");
+    const duration = beat.querySelector(".duration");
 
-    audio.addEventListener("loadedmetadata",()=>{
-        duration.textContent=formatTime(audio.duration);
+    /* TOPLAM SÜRE */
+
+    audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
     });
 
-    audio.addEventListener("timeupdate",()=>{
+    /* İLERLEME ÇUBUĞU */
 
-        current.textContent=formatTime(audio.currentTime);
+    audio.addEventListener("timeupdate", () => {
 
-        if(Number.isFinite(audio.duration)&&audio.duration>0){
-            bar.style.width=
-            (audio.currentTime/audio.duration*100)+"%";
+        current.textContent = formatTime(audio.currentTime);
+
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            bar.style.width =
+                (audio.currentTime / audio.duration * 100) + "%";
         }
 
     });
 
     /* BAŞLAT / DURDUR */
 
-    play.addEventListener("click",async()=>{
+    play.addEventListener("click", async () => {
 
-        if(currentAudio&&currentAudio!==audio){
+        if (currentAudio && currentAudio !== audio) {
 
             currentAudio.pause();
-            currentAudio.currentTime=0;
+            currentAudio.currentTime = 0;
 
-            if(currentButton){
-                currentButton.textContent="BAŞLAT";
+            if (currentButton) {
+                currentButton.textContent = "BAŞLAT";
             }
 
         }
 
-        if(audio.paused){
+        if (audio.paused) {
 
-            try{
+            try {
 
                 await audio.play();
 
-                currentAudio=audio;
-                currentButton=play;
+                currentAudio = audio;
+                currentButton = play;
 
-                play.textContent="DURDUR";
+                play.textContent = "DURDUR";
 
-            }catch(error){
+            } catch (error) {
 
                 alert("Ses dosyası açılamadı. Dosya adını ve konumunu kontrol et.");
 
             }
 
-        }else{
+        } else {
 
             audio.pause();
-            play.textContent="BAŞLAT";
+            play.textContent = "BAŞLAT";
 
         }
 
@@ -554,42 +538,41 @@ beats.forEach((item)=>{
 
     /* BİTİNCE SIFIRLA */
 
-    audio.addEventListener("ended",()=>{
+    audio.addEventListener("ended", () => {
 
-        play.textContent="BAŞLAT";
-        bar.style.width="0%";
-        current.textContent="0:00";
+        play.textContent = "BAŞLAT";
+        bar.style.width = "0%";
+        current.textContent = "0:00";
 
-        if(currentAudio===audio){
-            currentAudio=null;
-            currentButton=null;
+        if (currentAudio === audio) {
+            currentAudio = null;
+            currentButton = null;
         }
 
     });
 
-    /* İLERİ GERİ SAR */
+    /* İLERİ GERİ SARMA */
 
-    progress.addEventListener("click",(event)=>{
+    progress.addEventListener("click", (event) => {
 
-        if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
-        const rect=progress.getBoundingClientRect();
-        const percent=(event.clientX-rect.left)/rect.width;
+        const rect = progress.getBoundingClientRect();
+        const percent = (event.clientX - rect.left) / rect.width;
 
-        audio.currentTime=
-        Math.max(0,Math.min(1,percent))*audio.duration;
+        audio.currentTime =
+            Math.max(0, Math.min(1, percent)) * audio.duration;
 
     });
 
     /* SATIN AL */
 
-    beat.querySelector(".buy").addEventListener("click",()=>{
+    beat.querySelector(".buy").addEventListener("click", () => {
 
-        document.getElementById("selectedCode").textContent=item.code;
-        document.getElementById("messageBeatCode").textContent=item.code;
+        document.getElementById("selectedCode").textContent = item.code;
+        document.getElementById("messageBeatCode").textContent = item.code;
 
-        document.getElementById("confirmMessage").style.display="none";
-        document.getElementById("paymentModal").style.display="flex";
+        document.getElementById("paymentModal").style.display = "flex";
 
     });
 
@@ -597,25 +580,25 @@ beats.forEach((item)=>{
 
 /* PENCEREYİ KAPAT */
 
-function closeModal(){
-    document.getElementById("paymentModal").style.display="none";
+function closeModal() {
+    document.getElementById("paymentModal").style.display = "none";
 }
 
 /* IBAN KOPYALA */
 
-async function copyIban(){
+async function copyIban() {
 
-    const iban="TR890006701000000011360203";
+    const iban = "TR890006701000000011360203";
 
-    try{
+    try {
 
         await navigator.clipboard.writeText(iban);
         alert("IBAN kopyalandı!");
 
-    }catch(error){
+    } catch (error) {
 
-        const input=document.createElement("textarea");
-        input.value=iban;
+        const input = document.createElement("textarea");
+        input.value = iban;
         document.body.appendChild(input);
         input.select();
         document.execCommand("copy");
@@ -627,19 +610,11 @@ async function copyIban(){
 
 }
 
-/* ÖDEME YAPTIM */
-
-function showConfirmation(){
-
-    document.getElementById("confirmMessage").style.display="block";
-
-}
-
 /* DIŞARI TIKLAYINCA KAPAT */
 
-document.getElementById("paymentModal").addEventListener("click",(event)=>{
+document.getElementById("paymentModal").addEventListener("click", (event) => {
 
-    if(event.target.id==="paymentModal"){
+    if (event.target.id === "paymentModal") {
         closeModal();
     }
 
