@@ -20,8 +20,8 @@ body {
 }
 
 .hero {
-    height: 75vh;
-    min-height: 480px;
+    height: 65vh;
+    min-height: 420px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -66,7 +66,7 @@ body {
 }
 
 .beats {
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
     padding: 65px 20px;
 }
@@ -74,7 +74,7 @@ body {
 .heading {
     text-align: center;
     font-size: 35px;
-    letter-spacing: 6px;
+    letter-spacing: 7px;
     margin-bottom: 40px;
 }
 
@@ -84,44 +84,75 @@ body {
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
 }
 
-.beat h3 {
-    font-size: 17px;
-    margin-bottom: 8px;
+.beat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.number {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .price {
-    color: #aaa;
-    font-size: 14px;
+    color: #bbb;
 }
 
-.actions {
+.player {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
 }
 
-button {
+.play {
+    background: white;
+    color: black;
     border: none;
-    padding: 12px 17px;
     border-radius: 6px;
-    cursor: pointer;
+    padding: 12px 17px;
     font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
-.listen {
-    background: #292929;
-    color: white;
+.progress {
+    flex: 1;
+    min-width: 0;
+    height: 5px;
+    background: #444;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: white;
+}
+
+.time {
+    color: #aaa;
+    font-size: 12px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .buy {
-    background: white;
-    color: black;
+    width: 100%;
+    margin-top: 20px;
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 button:hover {
@@ -130,22 +161,26 @@ button:hover {
 
 footer {
     text-align: center;
-    color: #666;
     padding: 30px;
+    color: #666;
 }
 
 @media(max-width:600px) {
-    .beat {
-        align-items: flex-start;
-        flex-direction: column;
+    .player {
+        gap: 7px;
     }
 
-    .actions {
-        width: 100%;
+    .play {
+        padding: 11px 10px;
+        font-size: 11px;
     }
 
-    button {
-        flex: 1;
+    .time {
+        font-size: 10px;
+    }
+
+    .beats {
+        padding: 40px 13px;
     }
 }
 </style>
@@ -161,46 +196,126 @@ footer {
 
 <main class="beats">
 
-    <h2 class="heading">BEAT STORE</h2>
+<h2 class="heading">BEATS</h2>
 
-    <div class="beat">
-        <div>
-            <h3>BEAT 01</h3>
-            <div class="price">1.000 TL</div>
-        </div>
-        <div class="actions">
-            <button class="listen">DİNLE</button>
-            <button class="buy">SATIN AL</button>
-        </div>
-    </div>
-
-    <div class="beat">
-        <div>
-            <h3>BEAT 02</h3>
-            <div class="price">1.000 TL</div>
-        </div>
-        <div class="actions">
-            <button class="listen">DİNLE</button>
-            <button class="buy">SATIN AL</button>
-        </div>
-    </div>
-
-    <div class="beat">
-        <div>
-            <h3>BEAT 03</h3>
-            <div class="price">1.000 TL</div>
-        </div>
-        <div class="actions">
-            <button class="listen">DİNLE</button>
-            <button class="buy">SATIN AL</button>
-        </div>
-    </div>
+<div id="beatList"></div>
 
 </main>
 
-<footer>
-    © 2026 WIROL | ALL RIGHTS RESERVED
-</footer>
+<footer>© 2026 WIROL</footer>
+
+<script>
+
+// WAV DOSYALARINI BURAYA EKLEYECEKSİN
+const beatFiles = [
+    "beat1.wav",
+    "beat2.wav",
+    "beat3.wav",
+    "beat4.wav",
+    "beat5.wav",
+    "beat6.wav"
+];
+
+const list = document.getElementById("beatList");
+let currentAudio = null;
+let currentButton = null;
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return m + ":" + String(s).padStart(2, "0");
+}
+
+beatFiles.forEach((file, index) => {
+
+    const audio = new Audio(file);
+    audio.preload = "metadata";
+
+    const beat = document.createElement("div");
+    beat.className = "beat";
+
+    beat.innerHTML = `
+        <div class="beat-top">
+            <div class="number">BEAT ${String(index + 1).padStart(2,"0")}</div>
+            <div class="price">1.000 TL</div>
+        </div>
+
+        <div class="player">
+            <button class="play">BAŞLAT</button>
+            <div class="time current">0:00</div>
+            <div class="progress">
+                <div class="bar"></div>
+            </div>
+            <div class="time duration">0:00</div>
+        </div>
+
+        <button class="buy">SATIN AL</button>
+    `;
+
+    list.appendChild(beat);
+
+    const play = beat.querySelector(".play");
+    const progress = beat.querySelector(".progress");
+    const bar = beat.querySelector(".bar");
+    const current = beat.querySelector(".current");
+    const duration = beat.querySelector(".duration");
+
+    audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+        current.textContent = formatTime(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            bar.style.width =
+                (audio.currentTime / audio.duration * 100) + "%";
+        }
+    });
+
+    play.addEventListener("click", async () => {
+
+        if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            if (currentButton) currentButton.textContent = "BAŞLAT";
+        }
+
+        if (audio.paused) {
+            try {
+                await audio.play();
+                currentAudio = audio;
+                currentButton = play;
+                play.textContent = "DURDUR";
+            } catch (error) {
+                alert("WAV dosyasını kontrol et: " + file);
+            }
+        } else {
+            audio.pause();
+            play.textContent = "BAŞLAT";
+        }
+    });
+
+    audio.addEventListener("ended", () => {
+        play.textContent = "BAŞLAT";
+        bar.style.width = "0%";
+        current.textContent = "0:00";
+    });
+
+    progress.addEventListener("click", (event) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const rect = progress.getBoundingClientRect();
+        const percent = (event.clientX - rect.left) / rect.width;
+        audio.currentTime = Math.max(0, Math.min(1, percent)) * audio.duration;
+    });
+
+    beat.querySelector(".buy").addEventListener("click", () => {
+        alert("Satın alma bağlantısı yakında eklenecek.");
+    });
+
+});
+
+</script>
 
 </body>
 </html>
