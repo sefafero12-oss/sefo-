@@ -49,12 +49,8 @@ body {
 }
 
 @keyframes photoMove {
-    from {
-        transform: scale(1) translateX(-3%);
-    }
-    to {
-        transform: scale(1.25) translateX(3%);
-    }
+    from { transform: scale(1) translateX(-3%); }
+    to { transform: scale(1.25) translateX(3%); }
 }
 
 /* WIROL */
@@ -175,7 +171,7 @@ button:hover {
     opacity: .75;
 }
 
-/* IBAN PENCERESİ */
+/* ÖDEME PENCERESİ */
 
 .modal {
     display: none;
@@ -186,6 +182,7 @@ button:hover {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    overflow-y: auto;
 }
 
 .modal-content {
@@ -196,6 +193,7 @@ button:hover {
     width: 100%;
     max-width: 420px;
     text-align: center;
+    margin: auto;
 }
 
 .modal-content h2 {
@@ -206,6 +204,7 @@ button:hover {
 .modal-content p {
     color: #aaa;
     margin-bottom: 12px;
+    line-height: 1.6;
 }
 
 .iban {
@@ -229,6 +228,32 @@ button:hover {
     cursor: pointer;
 }
 
+.paid {
+    width: 100%;
+    margin-top: 12px;
+    background: #d8ffd8;
+    color: #071b0c;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.confirm-message {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    background: #252525;
+    border-radius: 8px;
+    text-align: left;
+    line-height: 1.7;
+}
+
+.confirm-message strong {
+    color: white;
+}
+
 .close {
     background: transparent;
     color: white;
@@ -250,7 +275,6 @@ footer {
 /* MOBİL */
 
 @media(max-width:600px) {
-
     .logo {
         font-size: 48px;
         letter-spacing: 10px;
@@ -291,23 +315,16 @@ footer {
 <!-- ANA SAYFA -->
 
 <header class="hero">
-
     <div class="background"></div>
-
     <div class="logo">WIROL</div>
-
     <div class="name">Hamza Sefa Bulut</div>
-
 </header>
 
 <!-- BEATLER -->
 
 <main class="beats">
-
     <h2 class="heading">BEATS</h2>
-
     <div id="beatList"></div>
-
 </main>
 
 <footer>
@@ -317,30 +334,63 @@ footer {
 <!-- SATIN AL PENCERESİ -->
 
 <div class="modal" id="paymentModal">
-
     <div class="modal-content">
 
         <h2>WIROL</h2>
-<p>HESAP SAHİBİ</p>
-<h3 style="margin-bottom:20px;">
-    HAMZA SEFA BULUT
-</h3>
 
-<p>IBAN NUMARASI</p>
+        <p>HESAP SAHİBİ</p>
+        <h3 style="margin-bottom:20px;">
+            HAMZA SEFA BULUT
+        </h3>
 
-<div class="iban" id="ibanText">
-    TR890006701000000011360203
-</div>
+        <p>ÖDENECEK TUTAR</p>
+        <h2>1.000 TL</h2>
 
-<button class="copy" onclick="copyIban()">
-    IBAN'I KOPYALA
-</button>
+        <p>IBAN NUMARASI</p>
+        <div class="iban" id="ibanText">
+            TR890006701000000011360203
+        </div>
+
+        <button class="copy" onclick="copyIban()">
+            IBAN'I KOPYALA
+        </button>
+
+        <button class="paid" onclick="showConfirmation()">
+            ÖDEME YAPTIM
+        </button>
+
+        <div class="confirm-message" id="confirmMessage">
+
+            <strong>ÖDEME BİLDİRİMİ</strong>
+
+            <p>
+                Ödeme işleminizi gerçekleştirdikten sonra
+                dekontunuzu aşağıdaki iletişim bilgilerinden bize gönderin.
+            </p>
+
+            <p>
+                <strong>Telefon:</strong><br>
+                TELEFON_NUMARANI_BURAYA_YAZ
+            </p>
+
+            <p>
+                <strong>E-posta:</strong><br>
+                EPOSTA_ADRESINI_BURAYA_YAZ
+            </p>
+
+            <p>
+                Ödemeniz kontrol edilip onaylandıktan sonra
+                satın aldığınız beat <strong>1 saat içinde hesabınıza
+                gönderilecektir.</strong>
+            </p>
+
+        </div>
+
         <button class="close" onclick="closeModal()">
             KAPAT
         </button>
 
     </div>
-
 </div>
 
 <script>
@@ -367,11 +417,9 @@ let currentButton = null;
 /* SÜRE HESAPLAMA */
 
 function formatTime(seconds) {
-
     if (!Number.isFinite(seconds)) return "0:00";
 
     const minutes = Math.floor(seconds / 60);
-
     const secs = Math.floor(seconds % 60);
 
     return minutes + ":" + String(secs).padStart(2, "0");
@@ -382,15 +430,12 @@ function formatTime(seconds) {
 beatFiles.forEach((file) => {
 
     const audio = new Audio(file);
-
     audio.preload = "metadata";
 
     const beat = document.createElement("div");
-
     beat.className = "beat";
 
     beat.innerHTML = `
-
         <div class="player">
 
             <button class="play">BAŞLAT</button>
@@ -408,27 +453,20 @@ beatFiles.forEach((file) => {
         <div class="price">1.000 TL</div>
 
         <button class="buy">SATIN AL</button>
-
     `;
 
     list.appendChild(beat);
 
     const play = beat.querySelector(".play");
-
     const progress = beat.querySelector(".progress");
-
     const bar = beat.querySelector(".bar");
-
     const current = beat.querySelector(".current");
-
     const duration = beat.querySelector(".duration");
 
     /* TOPLAM SÜRE */
 
     audio.addEventListener("loadedmetadata", () => {
-
         duration.textContent = formatTime(audio.duration);
-
     });
 
     /* İLERLEME ÇUBUĞU */
@@ -438,10 +476,8 @@ beatFiles.forEach((file) => {
         current.textContent = formatTime(audio.currentTime);
 
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
-
             bar.style.width =
-            (audio.currentTime / audio.duration * 100) + "%";
-
+                (audio.currentTime / audio.duration * 100) + "%";
         }
 
     });
@@ -453,7 +489,6 @@ beatFiles.forEach((file) => {
         if (currentAudio && currentAudio !== audio) {
 
             currentAudio.pause();
-
             currentAudio.currentTime = 0;
 
             if (currentButton) {
@@ -469,7 +504,6 @@ beatFiles.forEach((file) => {
                 await audio.play();
 
                 currentAudio = audio;
-
                 currentButton = play;
 
                 play.textContent = "DURDUR";
@@ -483,7 +517,6 @@ beatFiles.forEach((file) => {
         } else {
 
             audio.pause();
-
             play.textContent = "BAŞLAT";
 
         }
@@ -495,9 +528,7 @@ beatFiles.forEach((file) => {
     audio.addEventListener("ended", () => {
 
         play.textContent = "BAŞLAT";
-
         bar.style.width = "0%";
-
         current.textContent = "0:00";
 
         if (currentAudio === audio) {
@@ -514,11 +545,10 @@ beatFiles.forEach((file) => {
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
         const rect = progress.getBoundingClientRect();
-
         const percent = (event.clientX - rect.left) / rect.width;
 
         audio.currentTime =
-        Math.max(0, Math.min(1, percent)) * audio.duration;
+            Math.max(0, Math.min(1, percent)) * audio.duration;
 
     });
 
@@ -526,18 +556,17 @@ beatFiles.forEach((file) => {
 
     beat.querySelector(".buy").addEventListener("click", () => {
 
+        document.getElementById("confirmMessage").style.display = "none";
         document.getElementById("paymentModal").style.display = "flex";
 
     });
 
 });
 
-/* IBAN PENCERESİ */
+/* ÖDEME PENCERESİ */
 
 function closeModal() {
-
     document.getElementById("paymentModal").style.display = "none";
-
 }
 
 /* IBAN KOPYALA */
@@ -549,14 +578,28 @@ async function copyIban() {
     try {
 
         await navigator.clipboard.writeText(iban);
-
         alert("IBAN kopyalandı!");
 
     } catch (error) {
 
-        alert("IBAN: " + iban);
+        const input = document.createElement("textarea");
+        input.value = iban;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+
+        alert("IBAN kopyalandı!");
 
     }
+
+}
+
+/* ÖDEME YAPTIM BUTONU */
+
+function showConfirmation() {
+
+    document.getElementById("confirmMessage").style.display = "block";
 
 }
 
@@ -565,9 +608,7 @@ async function copyIban() {
 document.getElementById("paymentModal").addEventListener("click", (event) => {
 
     if (event.target.id === "paymentModal") {
-
         closeModal();
-
     }
 
 });
