@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WIROL | Official Website</title>
+
+<title>WIROL | Official</title>
 
 <style>
 * {
@@ -20,76 +21,56 @@ body {
 }
 
 .hero {
+    width: 100%;
     height: 100vh;
-    min-height: 550px;
-    background:
-    linear-gradient(to bottom, rgba(0,0,0,.2), #050505),
-    url("5c90558237c977b9b72c1484b97194cb.jpg");
+    min-height: 600px;
+    position: relative;
+    background-image:
+    linear-gradient(to bottom, transparent 45%, #050505 100%),
+    url("./5c90558237c977b9b72c1484b97194cb.jpg");
     background-size: cover;
     background-position: center;
-    position: relative;
+    background-repeat: no-repeat;
 }
 
 .logo {
     position: absolute;
     top: 35px;
-    left: 40px;
+    left: 35px;
     font-size: 55px;
     font-weight: 900;
-    letter-spacing: 12px;
+    letter-spacing: 10px;
     animation: glow 2s infinite alternate;
 }
 
 @keyframes glow {
     from { text-shadow: 0 0 5px white; }
-    to { text-shadow: 0 0 30px white; }
+    to { text-shadow: 0 0 25px white; }
 }
 
 .content {
     position: absolute;
     bottom: 100px;
-    left: 40px;
+    left: 35px;
 }
 
 .content h1 {
-    font-size: 55px;
-    letter-spacing: 5px;
+    font-size: clamp(30px, 7vw, 65px);
+    letter-spacing: 4px;
 }
 
 .content p {
-    color: #aaa;
     margin-top: 15px;
-    letter-spacing: 3px;
+    color: #ccc;
+    letter-spacing: 5px;
 }
 
 .name {
     position: absolute;
     bottom: 25px;
-    left: 30px;
-    font-family: Georgia, serif;
-    font-size: 17px;
+    left: 25px;
     color: #aaa;
-}
-
-section {
-    padding: 80px 25px;
-    text-align: center;
-}
-
-section h2 {
-    font-size: 35px;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-}
-
-section p {
-    color: #888;
-}
-
-footer {
-    padding: 30px;
-    text-align: center;
-    color: #666;
+    font-family: Georgia, serif;
 }
 
 @media(max-width:600px) {
@@ -101,17 +82,13 @@ footer {
     .content {
         left: 20px;
     }
-
-    .content h1 {
-        font-size: 36px;
-    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="hero">
+<main class="hero">
     <div class="logo">WIROL</div>
 
     <div class="content">
@@ -120,16 +97,7 @@ footer {
     </div>
 
     <div class="name">Hamza Sefa Bulut</div>
-</div>
-
-<section>
-    <h2>ABOUT WIROL</h2>
-    <p>Welcome to the official WIROL music experience.</p>
-</section>
-
-<footer>
-    © 2026 WIROL. ALL RIGHTS RESERVED.
-</footer>
+</main>
 
 </body>
 </html>
